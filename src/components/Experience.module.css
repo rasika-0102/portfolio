@@ -1,0 +1,135 @@
+.section {
+  border-bottom: 1px solid var(--border);
+  padding: 5rem 2.5rem;
+}
+
+.inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.secLabel {
+  font-family: var(--mono);
+  font-size: 17px;
+  color: var(--accent);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.secLabel::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.timeline { position: relative; }
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 160px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 2.5rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.item:last-child { border-bottom: none; }
+
+.itemLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 2.5rem;
+  position: relative;
+}
+
+.period {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.5;
+  text-align: right;
+}
+
+.dot {
+  position: absolute;
+  right: -5px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.itemRight { padding-bottom: 0.5rem; }
+
+.company {
+  font-size: 23px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.role {
+  font-family: var(--mono);
+  font-size: 17px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.desc {
+  font-size: 17px;
+  color: var(--text);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+  font-weight: 300;
+  max-width: 600px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  letter-spacing: 0.04em;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.tag:hover {
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .section { padding: 3.5rem 1.5rem; }
+  .timeline::before { left: 0; }
+  .item { grid-template-columns: 1fr; gap: 0.75rem; }
+  .itemLeft { align-items: flex-start; padding-right: 0; padding-left: 1rem; }
+  .dot { left: -5px; right: auto; }
+  .period { text-align: left; }
+  .itemRight { padding-left: 1rem; }
+}

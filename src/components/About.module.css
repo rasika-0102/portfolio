@@ -1,0 +1,129 @@
+.section {
+  border-bottom: 1px solid var(--border);
+  padding: 5rem 2.5rem;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.secLabel {
+  font-family: var(--mono);
+  font-size: 17px;
+  color: var(--accent);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.secLabel::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.bio {
+  font-size: 17px;
+  color: var(--text);
+  line-height: 1.85;
+  margin-bottom: 1.25rem;
+  font-weight: 300;
+}
+
+.bio:last-child { margin-bottom: 0; }
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.eduCard, .currentlyCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+}
+
+.eduLabel, .currentlyLabel {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--text);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.eduSchool {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.eduDegree {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.eduMeta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.courseWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.course {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  letter-spacing: 0.04em;
+}
+
+.currentlyRow {
+  display: flex;
+  gap: 1rem;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+
+.currentlyRow:last-child { border-bottom: none; }
+
+.currentlyKey {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--pink);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.currentlyVal {
+  font-size: 16px;
+  color: var(--text);
+  font-weight: 300;
+}
+
+@media (max-width: 900px) {
+  .inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .section { padding: 3.5rem 1.5rem; }
+}

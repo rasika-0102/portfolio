@@ -1,0 +1,121 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 2.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s, border-color 0.3s;
+  background: rgba(10, 15, 30, 0);
+}
+
+.scrolled {
+  background: rgba(10, 15, 30, 0.92);
+  border-color: var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: 0.05em;
+}
+
+.logoAccent { color: var(--accent); }
+
+.links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.link {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--text);
+  letter-spacing: 0.1em;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.25s;
+}
+
+.link:hover { color: var(--text); }
+.link:hover::after { width: 100%; }
+
+.resumeBtn {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  padding: 7px 16px;
+  letter-spacing: 0.08em;
+  transition: background 0.2s, color 0.2s;
+}
+
+.resumeBtn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.bar {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: var(--text);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.barOpen  { width: 22px; height: 1px; background: var(--accent); display: block; transform: translateY(6px) rotate(45deg); transition: transform 0.3s; }
+.barOpen2 { width: 22px; height: 1px; background: var(--accent); display: block; opacity: 0; }
+.barOpen3 { width: 22px; height: 1px; background: var(--accent); display: block; transform: translateY(-6px) rotate(-45deg); transition: transform 0.3s; }
+
+.mobileMenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0; right: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-direction: column;
+  padding: 1rem 2.5rem;
+  gap: 1rem;
+}
+
+.mobileLink {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  transition: color 0.2s;
+}
+
+.mobileLink:hover { color: var(--accent); }
+
+@media (max-width: 768px) {
+  .links, .resumeBtn { display: none; }
+  .hamburger { display: flex; }
+  .mobileMenu { display: flex; }
+}
