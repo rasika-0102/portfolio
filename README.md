@@ -1,4 +1,4 @@
-# Rasika Sarang — Portfolio
+# Rasika Yeolekar — Portfolio
 
 Personal portfolio built with React + Vite. Deployed on Vercel.
 
